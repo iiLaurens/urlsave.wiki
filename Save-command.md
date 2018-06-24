@@ -69,6 +69,6 @@ The content described by the `Save` instruction determines the type of the outpu
 If an XPath is provided in a `Save` instruction, it is possible to provide additional arguments. These arguments are:
 - `--text`: This command stops the preceding text from being parsed and uses it *as-is*.
 - `--keep-list`: Force a list as output, even if there is only one match.
-- `--unique`: Only retains unique values
+- `--unique`: This removes any duplicate values from the list whilst retaining the original order.
 - `--number`: Attempts to convert the values from strings to numbers.
 - `--url`: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.
