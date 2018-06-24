@@ -72,3 +72,23 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
 - `--unique`: This removes any duplicate values from the list whilst retaining the original order.
 - `--number`: Attempts to convert the values from strings to numbers.
 - `--url`: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.
+
+## Dynamic keys
+Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help.
+```yaml
+# Static keys definition, but verbose
+Save:
+  HP: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[2]
+  Attack: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[3]
+  Defense: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[4]
+  Sp. Attack: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[5]
+  Sp. Defense: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[6]
+  Speed: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[7]
+
+>> {'HP': '45', 'Attack': '49', 'Defense': '49', 'Sp. Attack': '65', 'Sp. Defense': '65', 'Speed': '45'}
+
+# Dynamic keys definition
+Save:
+  Keys(/html/body/table//tr[1]/td/font/div/div/table[5]//tr[2]/td[position()>1]): /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[position()>1]
+
+>> {'HP': '45', 'Attack': '49', 'Defense': '49', 'Sp. Attack': '65', 'Sp. Defense': '65', 'Speed': '45'}
