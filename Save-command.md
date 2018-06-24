@@ -1,19 +1,67 @@
-### Quick introduction
 The top level `Save` instruction generates parses the webpage's source code using XPath, structures it and stores it in the `storage` property of the `Parser` instance. Only XPath 1.0 is supported in this command, with the exception of an . [EXSLT extension for regular expressions](http://exslt.org/regexp/index.html).
 
+### Using the 'Save' instruction
 The content described by the `Save` instruction determines the type of the output:
 - **A single XPath:** <br>
    A single XPath returns a list containing every match of the given XPath, or collapses to a scalar if only a single match was found.
    ```yaml
-   Save: //table//td[contains(., "example")]
+   Save: //td[@title='name']
+
+   >> ['Bulbasaur', 'Ivysaur', 'Venusaur', 'Charmander', 'Charmeleon', ...]
+
+   Save: //td[@title='name'][1]
+
+   >> 'Bulbasaur'
    ```
-- **A list of XPath:** <br>
-   A single XPath returns a list containing every match of the given XPath, or collapses to a scalar if only a single match was found.
+- **A list of XPaths:** <br>
+   If a list with XPaths is provided, then each XPath in the list will be evaluated individually. The returned output is a list with size equal to the input list. Note that each individual XPath evaluation can return a list too, so that the end result is a nested list.
    ```yaml
    Save:
-     - //table//td[contains(., "title")]
-     - //table//td[contains(., "title")]
+     - //td[@title='name']
+     - //td[@title='French']
+     - //td[@title='German']
+     - //td[@title='Korean']
+     - //td[@title='Japan']
+
+   >> [['Bulbasaur',  'Ivysaur',    'Venusaur',   'Charmander','Charmeleon', ...],
+   >>  ['Bulbizarre', 'Herbizarre', 'Florizarre', 'Salamèche', 'Reptincel',  ...],
+   >>  ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...],
+   >>  ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
+   >>  ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]]
    ```
- 
+- **A dict of XPaths:** <br>
+   If a dict with XPaths is provided, then each XPath in the list will be evaluated individually. The output also returns a dict. The keys of the input dict will equal the keys of the output dict, and the returned XPath evaluations will be their respective values.
+   ```yaml
+   Save:
+     English: //td[@title='name']
+     French: //td[@title='French']
+     German: //td[@title='German']
+     Korean: //td[@title='Korean']
+     Japanese: //td[@title='Japan']
+
+   >> {'English':  ['Bulbasaur',  'Ivysaur',    'Venusaur',   'Charmander','Charmeleon', ...],
+   >>  'French':   ['Bulbizarre', 'Herbizarre', 'Florizarre', 'Salamèche', 'Reptincel',  ...],
+   >>  'German':   ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...],
+   >>  'Korean':   ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
+   >>  'Japanese': ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]}
+   ```
+- **A nested save:** <br>
+   For advanced uses it is also possible to nest save commands. There is no need to repeat the `Save` keyword if already called before.
+   ```yaml
+   Save:
+     European:
+       English: //td[@title='name']
+       French: //td[@title='French']
+       German: //td[@title='German']
+     Asian:
+       Korean: //td[@title='Korean']
+       Japanese: //td[@title='Japan']
+
+   >> {'European': {'English':  ['Bulbasaur',  'Ivysaur',    'Venusaur',   'Charmander','Charmeleon', ...],
+   >>               'French':   ['Bulbizarre', 'Herbizarre', 'Florizarre', 'Salamèche', 'Reptincel',  ...],
+   >>               'German':   ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...]},
+   >>  'Asian':    {'Korean':   ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
+   >>               'Japanese': ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]}}
+   ``` 
 
 ### Vali
