@@ -62,4 +62,13 @@ The content described by the `Save` instruction determines the type of the outpu
    >>               'German':   ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...]},
    >>  'Asian':    {'Korean':   ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
    >>               'Japanese': ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]}}
-   ``` 
+   ```
+
+## Using optional arguments
+
+If an XPath is provided in a `Save` instruction, it is possible to provide additional arguments. These arguments are:
+- `--text`: This command stops the preceding text from being parsed and uses it *as-is*.
+- `--keep-list`: Force a list as output, even if there is only one match.
+- `--unique`: Only retains unique values
+- `--number`: Attempts to convert the values from strings to numbers.
+- `--url`: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.
