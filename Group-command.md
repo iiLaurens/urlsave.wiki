@@ -15,7 +15,24 @@ Group:
 >>  {'Number': '#003', 'Name': 'Venusaur',   'Type': ['Grass', 'Poison']},
 >>  {'Number': '#004', 'Name': 'Charmander', 'Type': ['Fire']},
 >>  {'Number': '#005', 'Name': 'Charmeleon', 'Type': ['Fire']},
->>  {'Number': '#006', 'Name': 'Charizard',  'Type': ['Fire', 'Flying']},
->>  ...
->>  ...]
+>>  {'Number': '#006', 'Name': 'Charizard',  'Type': ['Fire',  'Flying']},
+>>  ... ]
+```
+
+Optionally you can provide a `Keys` option to the `Group` command above. In that case the output will change from a list to a dictionary. The keys of the dictionary are provided by the `Keys` option.
+```yaml
+Group:
+    By: //tr[@class="row"]
+    Keys: .//td[@title="name"]
+    Save:
+        Number: .//td[@title="number"]
+        Type: .//td[@title="type"]/span --keep-list
+
+>> {'Bulbasaur':  {'Number': '#001', 'Type': ['Grass', 'Poison']},
+>>  'Ivysaur':    {'Number': '#002', 'Type': ['Grass', 'Poison']},
+>>  'Venusaur':   {'Number': '#003', 'Type': ['Grass', 'Poison']},
+>>  'Charmander': {'Number': '#004', 'Type': ['Fire']},
+>>  'Charmeleon': {'Number': '#005', 'Type': ['Fire']},
+>>  'Charizard':  {'Number': '#006', 'Type': ['Fire',  'Flying']},
+>>  ... }
 ```
