@@ -1,94 +1,21 @@
 The top level `Group` instruction allows content belonging to a common ancestor to be grouped together. It is especially usefull when trying to extract information which comes naturally in bundles. An example use case would be to extract title, post date and content from news articles on a front page of a  as news articles containing a title,
 
 ## Using the 'Group' instruction
-The `Group` instructions takes two mandatory instructions; `By` and either `Save` or another `Group`. `By` specifies the XPath of the ancestor element(s) for which we would like to group. Each match for the `By` XPath will be a seperate group. The output will thus be a list where each item is a group. The instructions in `Save` will be passed on to the save parser. 
-- ### **A single XPath:** <br>
-   A single XPath returns a list containing every match of the given XPath, or collapses to a scalar if only a single match was found.
-   ```yaml
-   Save: //td[@title='name']
-
-   >> ['Bulbasaur', 'Ivysaur', 'Venusaur', 'Charmander', 'Charmeleon', ...]
-
-   Save: //td[@title='name'][1]
-
-   >> 'Bulbasaur'
-   ```
-- ### **A list of XPaths:** <br>
-   If a list with XPaths is provided, then each XPath in the list will be evaluated individually. The returned output is a list with size equal to the input list. Note that each individual XPath evaluation can return a list too, so that the end result is a nested list.
-   ```yaml
-   Save:
-     - //td[@title='name']
-     - //td[@title='French']
-     - //td[@title='German']
-     - //td[@title='Korean']
-     - //td[@title='Japan']
-
-   >> [['Bulbasaur',  'Ivysaur',    'Venusaur',   'Charmander','Charmeleon', ...],
-   >>  ['Bulbizarre', 'Herbizarre', 'Florizarre', 'Salamèche', 'Reptincel',  ...],
-   >>  ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...],
-   >>  ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
-   >>  ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]]
-   ```
-- ### **A dict of XPaths:** <br>
-   If a dict with XPaths is provided, then each XPath in the list will be evaluated individually. The output also returns a dict. The keys of the input dict will equal the keys of the output dict, and the returned XPath evaluations will be their respective values.
-   ```yaml
-   Save:
-     English: //td[@title='name']
-     French: //td[@title='French']
-     German: //td[@title='German']
-     Korean: //td[@title='Korean']
-     Japanese: //td[@title='Japan']
-
-   >> {'English':  ['Bulbasaur',  'Ivysaur',    'Venusaur',   'Charmander','Charmeleon', ...],
-   >>  'French':   ['Bulbizarre', 'Herbizarre', 'Florizarre', 'Salamèche', 'Reptincel',  ...],
-   >>  'German':   ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...],
-   >>  'Korean':   ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
-   >>  'Japanese': ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]}
-   ```
-- ### **A nested save:** <br>
-   For advanced uses it is also possible to nest save commands. There is no need to repeat the `Save` keyword if already called before.
-   ```yaml
-   Save:
-     European:
-       English: //td[@title='name']
-       French: //td[@title='French']
-       German: //td[@title='German']
-     Asian:
-       Korean: //td[@title='Korean']
-       Japanese: //td[@title='Japan']
-
-   >> {'European': {'English':  ['Bulbasaur',  'Ivysaur',    'Venusaur',   'Charmander','Charmeleon', ...],
-   >>               'French':   ['Bulbizarre', 'Herbizarre', 'Florizarre', 'Salamèche', 'Reptincel',  ...],
-   >>               'German':   ['Bisasam',    'Bisaknosp',  'Bisaflor',   'Glumanda',  'Glutexo',    ...]},
-   >>  'Asian':    {'Korean':   ['이상해씨',    '이상해풀',    '이상해꽃',   '파이리',     '리자드',     ...],
-   >>               'Japanese': ['フシギダネ',  'フシギソウ',  'フシギバナ',  'ヒトカゲ',   'リザード',   ...]}}
-   ```
-
-## Using optional arguments
-
-If an XPath is provided in a `Save` instruction, it is possible to provide additional arguments. These arguments are:
-- `--text`: This command stops the preceding text from being parsed and uses it *as-is*.
-- `--keep-list`: Force a list as output, even if there is only one match.
-- `--unique`: This removes any duplicate values from the list whilst retaining the original order.
-- `--number`: Attempts to convert the values from strings to numbers.
-- `--url`: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.
-
-## Dynamic keys
-Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help. The following example shows how dynamic keys can be used to obtain the stats of the first pokemon (Bulbasaur).
+The `Group` instructions takes two mandatory instructions; `By` and either `Save` or another `Group`. `By` specifies the XPath of the ancestor element(s) for which we would like to group. Each match for the `By` XPath will be a seperate group. The output will thus be a list where each item is a group. The instructions in `Save` will be passed on to the [save parser](https://github.com/iiLaurens/urlsave/wiki/Save-command). It is important to note that the XPath context for parsing the `Save` contents is relative to grouped ancestor. Therefore you will almost always want to start your XPath with a dot (`.`) to indicate that you want to query relative to this context.
 ```yaml
-# Static keys definition, but verbose
-Save:
-  HP: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[2]
-  Attack: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[3]
-  Defense: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[4]
-  Sp. Attack: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[5]
-  Sp. Defense: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[6]
-  Speed: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[7]
+Group:
+    By: //tr[@class="row"]
+    Save:
+        Number: .//td[@title="number"]
+        Name: .//td[@title="name"]
+        Type: .//td[@title="type"]/span --keep-list
 
->> {'HP': '45', 'Attack': '49', 'Defense': '49', 'Sp. Attack': '65', 'Sp. Defense': '65', 'Speed': '45'}
-
-# Dynamic keys definition
-Save:
-  Keys(/html/body/table//tr[1]/td/font/div/div/table[5]//tr[2]/td[position()>1]): /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[position()>1]
-
->> {'HP': '45', 'Attack': '49', 'Defense': '49', 'Sp. Attack': '65', 'Sp. Defense': '65', 'Speed': '45'}
+>> [{'Number': '#001', 'Name': 'Bulbasaur',  'Type': ['Grass', 'Poison']},
+>>  {'Number': '#002', 'Name': 'Ivysaur',    'Type': ['Grass', 'Poison']},
+>>  {'Number': '#003', 'Name': 'Venusaur',   'Type': ['Grass', 'Poison']},
+>>  {'Number': '#004', 'Name': 'Charmander', 'Type': ['Fire']},
+>>  {'Number': '#005', 'Name': 'Charmeleon', 'Type': ['Fire']},
+>>  {'Number': '#006', 'Name': 'Charizard',  'Type': ['Fire', 'Flying']},
+>>  ...
+>>  ...]
+```
