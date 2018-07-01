@@ -74,7 +74,7 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
 - `--url`: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.
 
 ## Dynamic keys
-Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help.
+Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help. The following example shows how dynamic keys can be used to obtain the stats of the first pokemon (Bulbasaur).
 ```yaml
 # Static keys definition, but verbose
 Save:
