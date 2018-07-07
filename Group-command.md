@@ -13,7 +13,7 @@ Group:
 >> [{'Name': 'Bulbasaur',  'Number': '#001', 'Type': ['Grass', 'Poison']},
 >>  {'Name': 'Ivysaur',    'Number': '#002', 'Type': ['Grass', 'Poison']},
 >>  {'Name': 'Venusaur',   'Number': '#003', 'Type': ['Grass', 'Poison']},
->>  {'Name':'Charmander',  'Number': '#004', 'Type': ['Fire']},
+>>  {'Name': 'Charmander', 'Number': '#004', 'Type': ['Fire']},
 >>  {'Name': 'Charmeleon', 'Number': '#005', 'Type': ['Fire']},
 >>  {'Name': 'Charizard',  'Number': '#006', 'Type': ['Fire',  'Flying']},
 >>  ... ]
