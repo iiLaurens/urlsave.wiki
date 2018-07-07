@@ -19,7 +19,7 @@ Group:
 >>  ... ]
 ```
 
-Optionally you can provide a `Keys` option to the `Group` command above. In that case the output will change from a list to a dictionary. The keys of the dictionary are provided by the `Keys` option.
+Optionally you can provide a `Keys` option to the `Group` command above. In that case the output will change from a list to a dictionary. The keys of the dictionary are defined by evaluating the XPath in the `Keys` option.
 ```yaml
 Group:
     By: //tr[@class="row"]
