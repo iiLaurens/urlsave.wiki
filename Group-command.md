@@ -36,3 +36,5 @@ Group:
 >>  'Charizard':  {'Number': '#006', 'Type': ['Fire',  'Flying']},
 >>  ... }
 ```
+## Filtering groups
+It is possible to filter groups that satisfy certain conditions by carefully contructing the group's XPath.
