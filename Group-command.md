@@ -6,16 +6,16 @@ The `Group` instructions takes two mandatory instructions; `By` and either `Save
 Group:
     By: //tr[@class="row"]
     Save:
-        Number: .//td[@title="number"]
         Name: .//td[@title="name"]
+        Number: .//td[@title="number"]
         Type: .//td[@title="type"]/span --keep-list
 
->> [{'Number': '#001', 'Name': 'Bulbasaur',  'Type': ['Grass', 'Poison']},
->>  {'Number': '#002', 'Name': 'Ivysaur',    'Type': ['Grass', 'Poison']},
->>  {'Number': '#003', 'Name': 'Venusaur',   'Type': ['Grass', 'Poison']},
->>  {'Number': '#004', 'Name': 'Charmander', 'Type': ['Fire']},
->>  {'Number': '#005', 'Name': 'Charmeleon', 'Type': ['Fire']},
->>  {'Number': '#006', 'Name': 'Charizard',  'Type': ['Fire',  'Flying']},
+>> [{'Name': 'Bulbasaur',  'Number': '#001', 'Type': ['Grass', 'Poison']},
+>>  {'Name': 'Ivysaur',    'Number': '#002', 'Type': ['Grass', 'Poison']},
+>>  {'Name': 'Venusaur',   'Number': '#003', 'Type': ['Grass', 'Poison']},
+>>  {'Name':'Charmander',  'Number': '#004', 'Type': ['Fire']},
+>>  {'Name': 'Charmeleon', 'Number': '#005', 'Type': ['Fire']},
+>>  {'Name': 'Charizard',  'Number': '#006', 'Type': ['Fire',  'Flying']},
 >>  ... ]
 ```
 
