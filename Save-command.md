@@ -117,8 +117,14 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
   <details>
   <summary><code>--number</code>: Attempts to convert the values from strings to numbers.</summary>
 
-  ```
-  isn't this amazing
+  ```yaml
+  Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
+  Save:
+    Pokemon: (//td[@title="name"])[1]
+    Capture rate: (//td[@title="capture"])[1] --number
+  
+  # Notice the unquoted number
+  >> {"Pokemon": "Bulbasaur", "Capture rate": 45.0}
   ```
   </details>
 
