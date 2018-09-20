@@ -11,7 +11,7 @@ The content described by the `Save` instruction determines the type of the outpu
    >> ['Bulbasaur', 'Ivysaur', 'Venusaur', 'Charmander', 'Charmeleon', ...]
 
    Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
-   Save: //td[@title='name'][1]
+   Save: (//td[@title='name'])[1]
 
    >> 'Bulbasaur'
    ```
@@ -72,11 +72,50 @@ The content described by the `Save` instruction determines the type of the outpu
 ## Using optional arguments
 
 If an XPath is provided in a `Save` instruction, it is possible to provide additional arguments. These arguments are:
-- `--text`: This command stops the preceding text from being parsed and uses it *as-is*.
-- `--keep-list`: Force a list as output, even if there is only one match.
-- `--unique`: This removes any duplicate values from the list whilst retaining the original order.
-- `--number`: Attempts to convert the values from strings to numbers.
-- `--url`: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.
+  <details>
+  <summary><code>--text</code>: This command stops the preceding text from being parsed and uses it *as-is*.</summary>
+
+  ```yaml
+  Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
+  Save:
+    Pokemon: (//td[@title='name'])[25]
+    Owner: Ash --text
+
+  >> {"Pokemon": "Pikachu", "Owner": "Ash"}
+  ```
+  </details>
+
+  <details>
+  <summary><code>--keep-list</code>: Force a list as output, even if there is only one match.</summary>
+
+  ```
+  isn't this amazing
+  ```
+  </details>
+
+  <details>
+  <summary><code>--unique</code>: This removes any duplicate values from the list whilst retaining the original order.</summary>
+
+  ```
+  isn't this amazing
+  ```
+  </details>
+
+  <details>
+  <summary><code>--number</code>: Attempts to convert the values from strings to numbers.</summary>
+
+  ```
+  isn't this amazing
+  ```
+  </details>
+
+  <details>
+  <summary><code>--url</code>: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.</summary>
+
+  ```
+  isn't this amazing
+  ```
+  </details>
 
 ## Dynamic keys
 Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help. The following example shows how dynamic keys can be used to obtain the stats of the first pokemon (Bulbasaur).
