@@ -88,17 +88,30 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
   <details>
   <summary><code>--keep-list</code>: Force a list as output, even if there is only one match.</summary>
 
-  ```
-  isn't this amazing
+  ```yaml
+  # With --keep-list:
+  Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
+  Save: (//td[@title='name'])[25] --keep-list
+
+  >> ["Pikachu"]
+
+  # Without --keep-list:
+  Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
+  Save: (//td[@title='name'])[25]
+
+  >> "Pikachu"
   ```
   </details>
 
   <details>
-  <summary><code>--unique</code>: This removes any duplicate values from the list whilst retaining the original order.</summary>
+  <summary><code>--unique</code>: This removes any duplicate values from the list whilst preserving the order.</summary>
 
+  ```yaml
+  Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
+  Save: //span[@class="type"] --unique
   ```
-  isn't this amazing
-  ```
+
+  >> ["Grass", "Poison", "Normal", "Fire", "Dragon", "Flying", "Water", "Dark", "Bug", "Psychic", "Ground", "Ice", "Electric", "Rock", "Fighting", "Ghost", "Curse", "Steel"]
   </details>
 
   <details>
