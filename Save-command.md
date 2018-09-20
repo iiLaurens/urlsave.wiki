@@ -110,7 +110,7 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
   Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
   Save: //span[@class="type"] --unique
   ```
-
+  
   >> ["Grass", "Poison", "Normal", "Fire", "Dragon", "Flying", "Water", "Dark", "Bug", "Psychic", "Ground", "Ice", "Electric", "Rock", "Fighting", "Ghost", "Curse", "Steel"]
   </details>
 
