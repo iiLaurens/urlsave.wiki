@@ -131,8 +131,19 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
   <details>
   <summary><code>--url</code>: If the output is expected to be a URL, then relative URLs are evaluated and tranformed to an absolute URL based on the current open page. Absolute URLs remain untouched.</summary>
 
-  ```
-  isn't this amazing
+  ```yaml
+  Url: https://iilaurens.github.io/urlsave/pages/starters.html
+  Save: //a/@href --url
+
+  >> ["https://iilaurens.github.io/urlsave/pages/001.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/002.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/003.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/004.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/005.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/006.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/007.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/008.html",
+  >>  "https://iilaurens.github.io/urlsave/pages/009.html"]
   ```
   </details>
 
