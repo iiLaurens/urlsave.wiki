@@ -148,23 +148,21 @@ If an XPath is provided in a `Save` instruction, it is possible to provide addit
   </details>
 
 ## Dynamic keys
-Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help. The following example shows how dynamic keys can be used to obtain the stats of the first pokemon (Bulbasaur).
+Sometimes a static definition of what we would like to obtain can become very verbose, particularly if you have many values who you all want to assign a different key in a dictionary. In that case dynamic keys might help. The following example shows how dynamic keys can be used to get the attack name and attack type as key-value pairs in a dictionary.
 ```yaml
-# Static keys definition, but verbose
-Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
+Url: https://iilaurens.github.io/urlsave/pages/025.html
 Save:
-  HP: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[2]
-  Attack: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[3]
-  Defense: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[4]
-  Sp. Attack: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[5]
-  Sp. Defense: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[6]
-  Speed: /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[7]
+  Keys(//table[@title="moves"]//tr//td[2]): //table[@title="moves"]//tr//td[@class="cen"][1]/span
 
->> {'HP': '45', 'Attack': '49', 'Defense': '49', 'Sp. Attack': '65', 'Sp. Defense': '65', 'Speed': '45'}
-
-# Dynamic keys definition
-Url: https://iilaurens.github.io/urlsave/pages/pokemons.html
-Save:
-  Keys(/html/body/table//tr[1]/td/font/div/div/table[5]//tr[2]/td[position()>1]): /html/body/table//tr[1]/td/font/div/div/table[5]//tr[3]/td[position()>1]
-
->> {'HP': '45', 'Attack': '49', 'Defense': '49', 'Sp. Attack': '65', 'Sp. Defense': '65', 'Speed': '45'}
+>> { "ThunderShock": "Electric",
+>>   "Growl":        "Normal",
+>>   "Tail Whip":    "Normal",
+>>   "Thunder Wave": "Electric",
+>>   "Quick Attack": "Normal",
+>>   "Double Team":  "Normal",
+>>   "Slam":         "Normal",
+>>   "Thunderbolt":  "Electric",
+>>   "Agility":      "Psychic",
+>>   "Thunder":      "Electric",
+>>   "Light Screen": "Psychic"}
+```
