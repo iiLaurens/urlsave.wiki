@@ -41,6 +41,27 @@ Some websites dynamically load more content on the same page, for example by pre
 The example below shows a page that dynamically loads more Pokemon on the press of a button. By adding the statement `Cumulative: True` the parser attempts to load all the Pokemon before attempting to parse the page. Load actions can be limited again by the optional `Max pages` input.
 
 ```yaml
+Url: https://iilaurens.github.io/urlsave/pages/pokemons%20button%20load.html
+Multipage:
+    Next: //a[contains(., "Load")]
+    Cumulative: True
+    Max pages: 3
+    Group: 
+      By: //tr[@class="row"]
+      Keys: .//td[@title="name"]
+      Save: .//td[@title="type"]/span --keep-list
+
+>> {"Bulbasaur": ["Grass", "Poison"],
+>>  "Ivysaur":   ["Grass", "Poison"],
+>>  ...
+>>  ...
+>>  "Mewtwo":    ["Psychic"],
+>>  "Mew":       ["Psychic"]}
+```
+
+Alternatively if the page requires scrolling to the bottom for loading new content (instead of pressing a button), one can add `Scrolling: True` as an input. Number of scrolls are again limited by the optional `Max pages` argument.
+
+```yaml
 Url: https://iilaurens.github.io/urlsave/pages/pokemons%20scroll%20load.html
 Multipage:
     Scrolling: True
