@@ -38,7 +38,7 @@ Multipage:
 ### Dynamic loading
 Some websites dynamically load more content on the same page, for example by pressing a load button or by scrolling to the bottom of the page. Both cases are supported. Note that sites generally add new data without removing the existing content already shown on the page. To prevent double counting, we thus need to tell the `multipage` command that content is *cumulative*.
 
-The example below shows a page that dynamically loads more Pokemon on the press of a button. By adding the statement `Cumulative: True` the parser attempts to load all the Pokemon before attempting to parse the page. Load actions can be limited again by the optional `Max pages` input.
+The example below shows a page that dynamically loads more Pokemon on the press of a button. By adding the statement `Cumulative: True` the parser attempts to load all the Pokemon before parsing the page's content. Load actions can be limited again by the optional `Max pages` input.
 
 ```yaml
 Url: https://iilaurens.github.io/urlsave/pages/pokemons%20button%20load.html
