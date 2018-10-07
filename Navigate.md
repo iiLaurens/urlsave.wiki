@@ -1,4 +1,4 @@
-'''yaml
+```yaml
 Url: https://iilaurens.github.io/urlsave/pages/simple-form.html
 Navigate:
   - Fill:
@@ -7,4 +7,4 @@ Navigate:
   - Click: //button
   - Click: //a[not(@href="#")]
 Save: //td[@title="name"]
-'''
+```
